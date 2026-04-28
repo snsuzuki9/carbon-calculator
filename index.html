@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Emissão de CO2</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ========== HEADER ========== -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-icon">🌿</div>
+            <h1>Calculadora de Emissão de CO2</h1>
+            <p class="header-subtitle">
+                Calcule a quantidade de dióxido de carbono emitida em suas viagens e descubra como contribuir para um planeta mais sustentável.
+            </p>
+        </div>
+    </header>
+
+    <!-- ========== MAIN CONTAINER ========== -->
+    <div class="container">
+        <!-- ========== FORM SECTION (MAIN) ========== -->
+        <section class="form-section">
+            <div class="card">
+                <h2 class="card-title">Planeje sua viagem</h2>
+
+                <!-- Origin and Destination -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="origin">Origem</label>
+                        <input type="text" id="origin" placeholder="Ex: São Paulo">
+                    </div>
+                    <div class="form-group">
+                        <label for="destination">Destino</label>
+                        <input type="text" id="destination" placeholder="Ex: Rio de Janeiro">
+                    </div>
+                </div>
+
+                <!-- Distance -->
+                <div class="form-group">
+                    <label for="distance">Distância em km</label>
+                    <input type="number" id="distance" placeholder="Ex: 430" disabled>
+                </div>
+
+                <!-- Manual Distance Checkbox -->
+                <div class="checkbox-group">
+                    <input type="checkbox" id="manual-distance">
+                    <label for="manual-distance">Inserir distância manualmente</label>
+                </div>
+
+                <!-- Transport Selection -->
+                <div class="transport-section">
+                    <div class="transport-section-title">Escolha o meio de transporte</div>
+                    <div class="transport-cards">
+                        <div class="transport-card selected" data-transport="bicycle">
+                            <div class="transport-icon">🚴</div>
+                            <div class="transport-name">Bicicleta</div>
+                        </div>
+                        <div class="transport-card" data-transport="car">
+                            <div class="transport-icon">🚗</div>
+                            <div class="transport-name">Carro</div>
+                        </div>
+                        <div class="transport-card" data-transport="bus">
+                            <div class="transport-icon">🚌</div>
+                            <div class="transport-name">Ônibus</div>
+                        </div>
+                        <div class="transport-card" data-transport="truck">
+                            <div class="transport-icon">🚚</div>
+                            <div class="transport-name">Caminhão</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="button-group">
+                    <button class="btn btn-primary" id="calculate-btn">Calcular Emissão</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== RESULT SECTION (HIDDEN) ========== -->
+        <section id="result-section">
+            <div class="card">
+                <h2 class="card-title">Resultado da Análise</h2>
+
+                <div class="result-grid">
+                    <div class="result-item">
+                        <div class="result-item-label">Rota</div>
+                        <div class="result-item-value" id="result-route">-</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-item-label">Distância</div>
+                        <div class="result-item-value" id="result-distance">-</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-item-label">Transporte</div>
+                        <div class="result-item-value" id="result-transport">-</div>
+                    </div>
+                </div>
+
+                <div class="emissions-highlight">
+                    <div style="color: #666; margin-bottom: 5px;">Emissão de CO2</div>
+                    <div class="emissions-value" id="result-emissions">-</div>
+                    <div style="color: #666; font-size: 0.95rem;">quilogramas de CO2</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== COMPARISON SECTION (HIDDEN) ========== -->
+        <section id="comparison-section">
+            <div class="card">
+                <h2 class="card-title">Comparação de Transportes</h2>
+                <p style="color: #666; margin-bottom: 20px;">Veja como diferentes meios de transporte se comparam em termos de emissões para a mesma distância:</p>
+
+                <div id="comparison-list">
+                    <div class="comparison-item" data-transport="bicycle">
+                        <div class="comparison-item-name">🚴 Bicicleta</div>
+                        <div class="comparison-item-info">
+                            <div class="comparison-bar">
+                                <div class="comparison-bar-fill" style="width: 5%"></div>
+                            </div>
+                            <div class="comparison-percentage">5% do carro</div>
+                        </div>
+                        <div class="comparison-emission">0 kg CO2</div>
+                    </div>
+
+                    <div class="comparison-item highlighted" data-transport="car">
+                        <div class="comparison-item-name">🚗 Carro</div>
+                        <div class="comparison-item-info">
+                            <div class="comparison-bar">
+                                <div class="comparison-bar-fill" style="width: 100%"></div>
+                            </div>
+                            <div class="comparison-percentage">100% (referência)</div>
+                        </div>
+                        <div class="comparison-emission">128 kg CO2</div>
+                    </div>
+
+                    <div class="comparison-item" data-transport="bus">
+                        <div class="comparison-item-name">🚌 Ônibus</div>
+                        <div class="comparison-item-info">
+                            <div class="comparison-bar">
+                                <div class="comparison-bar-fill" style="width: 30%"></div>
+                            </div>
+                            <div class="comparison-percentage">30% do carro</div>
+                        </div>
+                        <div class="comparison-emission">38 kg CO2</div>
+                    </div>
+
+                    <div class="comparison-item" data-transport="truck">
+                        <div class="comparison-item-name">🚚 Caminhão</div>
+                        <div class="comparison-item-info">
+                            <div class="comparison-bar">
+                                <div class="comparison-bar-fill" style="width: 150%"></div>
+                            </div>
+                            <div class="comparison-percentage">150% do carro</div>
+                        </div>
+                        <div class="comparison-emission">192 kg CO2</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== TIP SECTION (HIDDEN) ========== -->
+        <section id="tip-section">
+            <div class="card">
+                <div class="tip-box">
+                    <div class="tip-title">💡 Dica para Reduzir Emissões</div>
+                    <p>
+                        Você sabia que compartilhar a viagem com outros passageiros pode reduzir drasticamente a emissão de CO2 por pessoa?
+                        Se você pudesse dividir essa viagem com apenas um amigo, as emissões cairiam para apenas a metade!
+                        Considere usar transporte público, caronas compartilhadas ou até mesmo, quando possível, optar por meios mais sustentáveis como bicicleta ou caminhada.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== CARBON CREDITS SECTION (HIDDEN) ========== -->
+        <section id="carbon-section">
+            <div class="card">
+                <h2 class="card-title">Créditos de Carbono</h2>
+
+                <div class="carbon-info">
+                    <strong>O que são créditos de carbono?</strong>
+                    <p style="margin-top: 8px;">
+                        Créditos de carbono são certificados que representam uma tonelada de CO2 removida da atmosfera ou deixada de ser emitida.
+                        Ao comprar créditos, você contribui para projetos de reflorestamento, energia renovável e outras iniciativas ambientais.
+                    </p>
+                </div>
+
+                <div class="carbon-grid">
+                    <div class="carbon-item">
+                        <div class="carbon-label">Créditos Necessários</div>
+                        <div class="carbon-value" id="credits-needed">0,13</div>
+                        <div class="carbon-description">toneladas de CO2</div>
+                    </div>
+                    <div class="carbon-item">
+                        <div class="carbon-label">Custo Estimado</div>
+                        <div class="carbon-value" id="credits-cost">R$ 6,50</div>
+                        <div class="carbon-description">por tonelada</div>
+                    </div>
+                    <div class="carbon-item">
+                        <div class="carbon-label">Total Investimento</div>
+                        <div class="carbon-value" id="credits-total">R$ 0,85</div>
+                        <div class="carbon-description">para compensar</div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-primary" id="compensate-btn">Compensar Emissões</button>
+                    <button class="btn btn-secondary">Cancelar</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script src="script.js"></script>
+</body>
+</html>

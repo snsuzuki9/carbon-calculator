@@ -1,0 +1,239 @@
+<!-- EXEMPLOS DE USO DA CALCULADORA DE EMISSÃO DE CO2 -->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Exemplos de Uso - Calculadora CO2</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 { color: #2d7a3e; }
+        h2 { color: #4a9d5a; margin-top: 30px; }
+        .example {
+            background: white;
+            border-left: 4px solid #2d7a3e;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        code {
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background: #333;
+            color: #0f0;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+        .result {
+            background: #e8f5e9;
+            border-left: 4px solid #28a745;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🌿 Calculadora de Emissão de CO2 - Exemplos de Uso</h1>
+
+<h2>1. Usando o Modo Automático (Recomendado)</h2>
+<div class="example">
+    <p><strong>Situação:</strong> Você quer calcular a emissão de uma viagem de São Paulo para Rio de Janeiro de carro.</p>
+    
+    <p><strong>Passos:</strong></p>
+    <ol>
+        <li>Origem: "São Paulo"</li>
+        <li>Destino: "Rio de Janeiro"</li>
+        <li>Checkbox "Inserir distância manualmente": <strong>DESMARCADO</strong></li>
+        <li>Transporte: Carro 🚗</li>
+        <li>Clique: "Calcular Emissão"</li>
+    </ol>
+    
+    <p><strong>O que acontece:</strong></p>
+    <pre>
+1. Sistema busca coordenadas de São Paulo (API)
+2. Sistema busca coordenadas de Rio de Janeiro (API)
+3. Sistema calcula a distância real: ~430 km
+4. Sistema calcula a emissão: 430 km × 0.192 kg/km = 82.56 kg CO2
+5. Exibe resultado com comparação
+    </pre>
+</div>
+
+<h2>2. Usando o Modo Manual</h2>
+<div class="example">
+    <p><strong>Situação:</strong> Você já sabe a distância e quer apenas calcular a emissão.</p>
+    
+    <p><strong>Passos:</strong></p>
+    <ol>
+        <li>Origem: "São Paulo"</li>
+        <li>Destino: "Rio de Janeiro"</li>
+        <li>Checkbox "Inserir distância manualmente": <strong>MARCADO</strong></li>
+        <li>Distância: "430" km</li>
+        <li>Transporte: Carro 🚗</li>
+        <li>Clique: "Calcular Emissão"</li>
+    </ol>
+    
+    <p><strong>Resultado:</strong></p>
+    <div class="result">
+        ✅ Emissão: 82.56 kg CO2<br>
+        💳 Créditos: 0,08 toneladas<br>
+        💰 Custo: R$ 8,26
+    </div>
+</div>
+
+<h2>3. Usando o Console para Debug</h2>
+<div class="example">
+    <p><strong>Abra o Console (F12) e execute:</strong></p>
+    
+    <h3>Calcular distância entre cidades:</h3>
+    <pre>
+window.carbonCalculator.calculateDistance("São Paulo", "Rio de Janeiro")
+    .then(dist => console.log(`Distância: ${dist.toFixed(2)} km`))
+    .catch(err => console.error('Erro:', err.message))
+    </pre>
+    
+    <h3>Obter coordenadas de uma cidade:</h3>
+    <pre>
+window.carbonCalculator.getCoordinates("Brasília")
+    .then(coords => console.log(`Coordenadas: [${coords[0]}, ${coords[1]}]`))
+    .catch(err => console.error('Erro:', err.message))
+    </pre>
+    
+    <h3>Calcular emissão manualmente:</h3>
+    <pre>
+const distancia = 100;
+const transporte = 'car';
+const emissao = window.carbonCalculator.calculate(distancia, transporte);
+console.log(`${distancia} km de ${transporte}: ${emissao} kg CO2`);
+    </pre>
+    
+    <h3>Formatar valores:</h3>
+    <pre>
+console.log(window.carbonCalculator.formatCurrency(150.50)); // R$ 150,50
+console.log(window.carbonCalculator.formatNumber(1234.567)); // 1.234,57
+    </pre>
+</div>
+
+<h2>4. Comparação de Meios de Transporte</h2>
+<div class="example">
+    <p><strong>Cenário:</strong> Viagem de 430 km</p>
+    
+    <table style="width: 100%; border-collapse: collapse;">
+        <tr style="background: #e8f5e9;">
+            <th style="border: 1px solid #ddd; padding: 10px;">Transporte</th>
+            <th style="border: 1px solid #ddd; padding: 10px;">Emissão</th>
+            <th style="border: 1px solid #ddd; padding: 10px;">vs Carro</th>
+        </tr>
+        <tr>
+            <td style="border: 1px solid #ddd; padding: 10px;">🚴 Bicicleta</td>
+            <td style="border: 1px solid #ddd; padding: 10px;">0 kg</td>
+            <td style="border: 1px solid #ddd; padding: 10px;">-100%</td>
+        </tr>
+        <tr style="background: #f0f0f0;">
+            <td style="border: 1px solid #ddd; padding: 10px;">🚌 Ônibus</td>
+            <td style="border: 1px solid #ddd; padding: 10px;">45.15 kg</td>
+            <td style="border: 1px solid #ddd; padding: 10px;">-46%</td>
+        </tr>
+        <tr>
+            <td style="border: 1px solid #ddd; padding: 10px;">🚗 Carro</td>
+            <td style="border: 1px solid #ddd; padding: 10px;">82.56 kg</td>
+            <td style="border: 1px solid #ddd; padding: 10px;">0% (referência)</td>
+        </tr>
+        <tr style="background: #f0f0f0;">
+            <td style="border: 1px solid #ddd; padding: 10px;">🚚 Caminhão</td>
+            <td style="border: 1px solid #ddd; padding: 10px;">330.24 kg</td>
+            <td style="border: 1px solid #ddd; padding: 10px;">+300%</td>
+        </tr>
+    </table>
+    
+    <p style="margin-top: 15px;"><strong>Conclusão:</strong> Usando ônibus em vez de carro economiza ~46% de emissões!</p>
+</div>
+
+<h2>5. Cálculo de Créditos de Carbono</h2>
+<div class="example">
+    <p><strong>Exemplo com 3 viagens de carro:</strong></p>
+    
+    <pre>
+Viagem 1: São Paulo → Rio (430 km) = 82.56 kg
+Viagem 2: São Paulo → Brasília (1000 km) = 192 kg
+Viagem 3: Rio → Brasília (1200 km) = 230.4 kg
+
+Total emitido: 504.96 kg CO2
+Créditos necessários: 0,505 toneladas
+Custo (R$ 100/ton): R$ 50,50
+    </pre>
+</div>
+
+<h2>6. Tratamento de Erros</h2>
+<div class="example">
+    <p><strong>Se a cidade não for encontrada:</strong></p>
+    <pre>
+Input: "XyZaBcD" (cidade inexistente)
+Resultado: ❌ Erro ao calcular rota: Local não encontrado: XyZaBcD
+    </pre>
+    
+    <p><strong>Solução:</strong></p>
+    <ul>
+        <li>Verifique a acentuação: "São Paulo" (com acento)</li>
+        <li>Adicione o estado/país: "São Paulo, Brasil"</li>
+        <li>Use o modo manual se a API falhar</li>
+    </ul>
+</div>
+
+<h2>7. Integração em Backend</h2>
+<div class="example">
+    <p><strong>Se você quer usar em produção, proteja a API Key:</strong></p>
+    
+    <p>Backend (Node.js + Express):</p>
+    <pre>
+app.post('/api/calcular-distancia', async (req, res) => {
+  const { origin, destination } = req.body;
+  
+  try {
+    // Usar API_KEY do servidor, não do cliente
+    const distance = await calculateDistance(origin, destination);
+    res.json({ distance });
+  } catch (error) {
+    res.status(400).json({ error: error.message });
+  }
+});
+    </pre>
+    
+    <p>Frontend:</p>
+    <pre>
+fetch('/api/calcular-distancia', {
+  method: 'POST',
+  body: JSON.stringify({ origin, destination })
+})
+.then(res => res.json())
+.then(data => console.log(`Distância: ${data.distance} km`))
+    </pre>
+</div>
+
+<h2>Dicas Úteis</h2>
+<div class="example">
+    <ul>
+        <li>✅ O modo automático é mais preciso (usa dados reais de estrada)</li>
+        <li>✅ O modo manual é mais rápido (sem chamadas de API)</li>
+        <li>⚠️ API tem limite de 40 requisições/minuto</li>
+        <li>⚠️ Use nomes de cidades bem conhecidas para melhor resultado</li>
+        <li>💡 O valor em R$ é aproximado (mercado pode variar)</li>
+        <li>💡 Use o console para debug: `F12` → Console</li>
+    </ul>
+</div>
+
+</body>
+</html>
